@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <meta name="description"
+    content="ChainReact — multiplayer Chain Reaction game. Place orbs, trigger explosions, dominate the board.">
+  <title>ChainReact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <!-- ═══ HOME VIEW ═══ -->
+  <div id="view-home" class="view active">
+    <div class="home-container">
+      <div class="logo-section">
+        <h1 class="logo">Chain<span class="logo-accent">React</span></h1>
+        <p class="tagline">Place. Explode. Dominate.</p>
+      </div>
+      <div class="glass-card home-card">
+        <div class="input-group">
+          <label for="input-name">Your Name</label>
+          <input type="text" id="input-name" placeholder="Enter your name" maxlength="16" autocomplete="off">
+        </div>
+        <button id="btn-create" class="btn btn-primary">Create Room</button>
+        <div class="divider"><span>or</span></div>
+        <div class="input-group">
+          <label for="input-code">Room Code</label>
+          <input type="text" id="input-code" placeholder="e.g. ABCD" maxlength="4" autocomplete="off"
+            style="text-transform:uppercase">
+        </div>
+        <button id="btn-join" class="btn btn-secondary">Join Room</button>
+      </div>
+      <div id="home-error" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- ═══ LOBBY VIEW ═══ -->
+  <div id="view-lobby" class="view">
+    <div class="lobby-container">
+      <div class="glass-card lobby-card">
+        <div class="lobby-header">
+          <h2>Room <span id="lobby-code" class="room-code"></span></h2>
+          <button id="btn-copy-code" class="btn btn-icon" title="Copy code">📋</button>
+        </div>
+
+        <div id="lobby-preset-section" class="preset-section">
+          <label>Grid Size</label>
+          <div id="preset-buttons" class="preset-buttons"></div>
+        </div>
+
+        <div class="players-section">
+          <h3>Players</h3>
+          <ul id="player-list" class="player-list"></ul>
+        </div>
+
+        <div class="lobby-actions">
+          <button id="btn-ready" class="btn btn-secondary">Ready</button>
+          <button id="btn-start" class="btn btn-primary" style="display:none">Start Game</button>
+          <button id="btn-leave" class="btn btn-danger">Leave</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GAME VIEW ═══ -->
+  <div id="view-game" class="view">
+    <div class="game-container">
+      <div class="game-hud">
+        <div id="turn-indicator" class="turn-indicator">
+          <div id="turn-orb" class="turn-orb"></div>
+          <span id="turn-text">Waiting...</span>
+        </div>
+        <div id="player-scores" class="player-scores"></div>
+      </div>
+      <div id="game-board-wrapper" class="game-board-wrapper">
+        <div id="game-board" class="game-board"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESULTS OVERLAY ═══ -->
+  <div id="view-results" class="overlay" style="display:none">
+    <div class="glass-card results-card">
+      <h2 id="results-title" class="results-title">🏆 Victory!</h2>
+      <p id="results-winner" class="results-winner"></p>
+      <div id="results-scores" class="results-scores"></div>
+      <div class="results-actions">
+        <button id="btn-play-again" class="btn btn-primary" style="display:none">Play Again</button>
+        <button id="btn-back-lobby" class="btn btn-secondary">Back to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TOAST ═══ -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>
